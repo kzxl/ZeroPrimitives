@@ -2,6 +2,8 @@
 
 All notable changes to `ZeroPrimitives.Core` are documented in this file.
 
+Releases are published independently from `kzxl/ZeroPrimitives` by pushing a `v<VersionPrefix>` tag. See `.project-rule.md` §1.
+
 ## Unreleased
 
 - No changes yet.

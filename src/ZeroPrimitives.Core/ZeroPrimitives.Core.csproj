@@ -9,9 +9,9 @@
     <Description>Pure C# zero-dependency Tier-0A primitives for industrial automation and enterprise ERP: zero-allocation span/UTF-8 parsing and formatting, DecimalMath, ProportionalAllocator, ScaledInt64, CompactDate, DateRange, Uuid7 (with SQL Server ordering), FastUlid, SnowflakeId, StringInternPool, FastCsvWriter, FastJsonReader/Writer, FastBase64/Base32/Hex, FastXxHash64, CheckDigit, hardware CRC32C, SIMD aggregations, and compiled object mapping.</Description>
     <PackageTags>primitives;erp;zero-allocation;fastconvert;decimal;uuid7;ulid;snowflake;compact-date;daterange;span;hex;base64;base32;csv;json;xxhash;crc32c;checkdigit;simd;parsing;mapper;zeroplatform</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <RepositoryUrl>https://github.com/kzxl/ZeroPlatform.git</RepositoryUrl>
+    <RepositoryUrl>https://github.com/kzxl/ZeroPrimitives.git</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <PackageProjectUrl>https://github.com/kzxl/ZeroPlatform</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/kzxl/ZeroPrimitives</PackageProjectUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591</NoWarn>

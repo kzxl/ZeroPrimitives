@@ -1,13 +1,3 @@
-> [!IMPORTANT]
-> ### 🏛️ REPOSITORY CONSOLIDATION NOTICE
-> **This repository has been officially consolidated into the unified [ZeroPlatform Sovereign Monorepo](https://github.com/kzxl/ZeroPlatform).**  
-> All active development, issues, pull requests, and new releases take place in the central repository:  
-> 👉 **[kzxl/ZeroPlatform/tree/master/ZeroPrimitives](https://github.com/kzxl/ZeroPlatform/tree/master/ZeroPrimitives)**
-> 
-> *This repository is archived and preserved for historical reference and permanent package links.*
-
----
-
 # ZeroPrimitives
 
 [![ZeroPlatform Tier](https://img.shields.io/badge/ZeroPlatform-Tier%200%20(Core%20Foundation)-0284c7.svg)](https://github.com/kzxl/ZeroPlatform)
@@ -288,7 +278,7 @@ Conducted on AMD/Intel x64 Architecture (12 Cores, .NET 8.0 Release mode):
 
 ## Versioning
 
-`ZeroPrimitives.Core` is independently versioned inside the `ZeroPlatform` monorepo and published via `primitives-v*` tags. See [CHANGELOG.md](CHANGELOG.md) for unreleased and published changes.
+`ZeroPrimitives.Core` is maintained in its standalone repository (`kzxl/ZeroPrimitives`), attached to `kzxl/ZeroPlatform` as a git submodule at `ZeroPrimitives/`, and published via `v*` tags. See [CHANGELOG.md](CHANGELOG.md) for unreleased and published changes.
 
 ---
 
