@@ -1,5 +1,6 @@
 using System;
 using System.Data;
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Text;
 
@@ -13,6 +14,7 @@ namespace ZeroPrimitives.Mapping
     /// - Fast deserialization using <see cref="DataTable.BeginLoadData"/>
     /// - Backwards-compatible fallback for legacy BinaryFormatter payloads
     /// </summary>
+    [Obsolete("ZP0006: ADO.NET DataTable binary serialization couples Tier-0A primitives to System.Data. Moving to ZeroData.Core. Will be removed in ZeroPrimitives 4.0.0.")]
     public static class FastTableBinary
     {
         private const byte MagicZ = 0x5A; // 'Z'
@@ -184,6 +186,9 @@ namespace ZeroPrimitives.Mapping
             return table;
         }
 
+#if NET8_0_OR_GREATER
+        [return: DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicFields | DynamicallyAccessedMemberTypes.PublicProperties)]
+#endif
         private static Type ResolveType(ZdtType zType)
         {
             switch (zType)

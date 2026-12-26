@@ -16,6 +16,8 @@ namespace ZeroPrimitives.Memory
         private int _length;
         private readonly Action<NativeMemoryBlock>? _recycleCallback;
         private readonly bool _ownsMemory;
+        private bool _trackFreeOnRelease;
+        private int _trackedBytes;
         private int _disposed;
 
         /// <summary>
@@ -151,8 +153,29 @@ namespace ZeroPrimitives.Memory
             Length = activeLength;
         }
 
+        internal void Reset(byte* pointer, int activeLength)
+        {
+            _pointer = pointer;
+            Volatile.Write(ref _disposed, 0);
+            Length = activeLength;
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        internal byte* DetachPointer()
+        {
+            byte* ptr = _pointer;
+            _pointer = null;
+            return ptr;
+        }
+
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal byte* DangerousGetPointer() => _pointer;
+
+        internal void EnableTrackerRelease(int trackedBytes)
+        {
+            _trackFreeOnRelease = true;
+            _trackedBytes = trackedBytes;
+        }
 
         /// <summary>
         /// Explicitly frees the underlying native unmanaged memory regardless of disposal state.
@@ -198,6 +221,11 @@ namespace ZeroPrimitives.Memory
                 Marshal.FreeHGlobal((IntPtr)_pointer);
 #endif
                 _pointer = null;
+                if (_trackFreeOnRelease)
+                {
+                    NativeMemoryTracker.TrackFree(_trackedBytes);
+                    _trackFreeOnRelease = false;
+                }
             }
 
             GC.SuppressFinalize(this);
@@ -216,6 +244,11 @@ namespace ZeroPrimitives.Memory
                 Marshal.FreeHGlobal((IntPtr)_pointer);
 #endif
                 _pointer = null;
+                if (_trackFreeOnRelease)
+                {
+                    NativeMemoryTracker.TrackFree(_trackedBytes);
+                    _trackFreeOnRelease = false;
+                }
             }
         }
     }
